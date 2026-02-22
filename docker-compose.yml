@@ -1,0 +1,27 @@
+name: python-port-scanner
+services:
+  postgres:
+    container_name: port-scanner-postgres
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PW}
+      - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)
+    ports:
+      - "5432:5432"
+    restart: no
+    volumes:
+      - ./db-data/:/var/lib/postgresql/
+
+  pgadmin:
+    container_name: port-scanner-pgadmin
+    image: dpage/pgadmin4:latest
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}
+    ports:
+      - "5050:80"
+    restart: no
+
+volumes:
+  db-data:

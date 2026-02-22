@@ -1,0 +1,15 @@
+[project]
+name = "Port-Scanner"
+version = "0.1.0"
+description = "Port scanner with python for Spara company as hiring challenge"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiohttp>=3.13.3",
+    "asyncpg>=0.31.0",
+    "beautifulsoup4>=4.14.3",
+    "greenlet>=3.3.2",
+    "pyfiglet>=1.0.4",
+    "python-nmap>=0.7.1",
+    "sqlalchemy>=2.0.46",
+]
